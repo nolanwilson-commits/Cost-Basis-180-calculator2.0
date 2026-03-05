@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Section 180 Internal Calculator | BirdDog</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0e1f3b;--orange:#e05c1a;--white:#fff;--off:#f5f6f8;--border:#dde1e9;--text:#0e1f3b;--muted:#6b7280}
+body{font-family:'DM Sans',sans-serif;background:var(--off);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none}
+input[type=number]{-moz-appearance:textfield}
+nav{background:var(--navy);height:70px;display:flex;align-items:center;justify-content:center}
+.logo{height:32px;filter:brightness(0) invert(1)}
+main{flex:1;display:flex;justify-content:center;padding:48px 20px 64px}
+.card{background:var(--white);border-radius:8px;box-shadow:0 2px 32px rgba(14,31,59,.1);width:100%;max-width:600px;overflow:hidden}
+.hdr{background:var(--navy);padding:30px 36px;text-align:center}
+.badge{display:inline-block;background:var(--orange);color:#fff;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:6px 16px;border-radius:20px;margin-bottom:10px}
+.hdr h1{font-family:'DM Serif Display',serif;color:#fff;font-size:28px;font-weight:400;margin-bottom:4px}
+.hdr p{color:rgba(255,255,255,.5);font-size:13px}
+.body{padding:32px 36px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.field label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.req{color:var(--orange)}
+.field input{border:1.5px solid var(--border);border-radius:4px;padding:11px 14px;font-size:15px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s;background:#fff;color:var(--text);width:100%}
+.field input:focus{border-color:var(--navy)}
+.field input::placeholder{color:#c5c4c0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dw{position:relative}
+.dw .pfx-l{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:15px;color:var(--muted);pointer-events:none}
+.dw .pfx-r{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:15px;color:var(--muted);pointer-events:none}
+.dw input.has-l{padding-left:26px}
+.dw input.has-r{padding-right:30px}
+.panel{background:var(--off);border-radius:6px;padding:24px;margin-top:24px}
+.owner-lbl{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#aaa;font-weight:600;margin-bottom:3px}
+.owner-name{font-family:'DM Serif Display',serif;font-size:22px;color:var(--navy);text-transform:capitalize;margin-bottom:18px;min-height:30px}
+.ph{text-align:center;color:#ccc;font-size:13px;padding:32px 0;font-style:italic}
+table{width:100%;border-collapse:collapse}
+thead tr{background:var(--navy)}
+thead th{color:#fff;padding:14px 16px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;text-align:center}
+tbody td{padding:13px 16px;border-bottom:1px solid var(--border);font-size:14px;background:#fff}
+tbody tr:nth-child(even) td{background:#f0f2f5}
+.rl{font-weight:500;color:var(--muted)}
+.cv{text-align:center;font-weight:700}
+.bold .rl{font-weight:700;color:var(--text)}
+.bold .cv{font-size:15px;font-weight:800;color:var(--navy)}
+.hi .rl{color:var(--orange)!important;font-weight:700}
+.hi .cv{color:var(--orange)!important;font-size:15px;font-weight:800}
+.disc{font-size:10px;color:#bbb;margin-top:14px;line-height:1.7;text-align:center;display:none}
+.dl-btn{display:none;margin-top:16px;width:100%;background:var(--orange);color:#fff;border:none;border-radius:4px;padding:13px;font-size:13px;font-weight:700;font-family:'DM Sans',sans-serif;letter-spacing:.8px;text-transform:uppercase;cursor:pointer}
+.dl-btn:hover{background:#c94f15}
+footer{background:var(--navy);text-align:center;padding:20px;font-size:11px;color:rgba(255,255,255,.25)}
+@media(max-width:520px){.row2{grid-template-columns:1fr}.body{padding:24px 20px}.hdr{padding:24px 20px}}
+</style>
+</head>
+<body>
+<nav><img class="logo" src="https://cdn.prod.website-files.com/66ea0bcd2f73f14b56a3cbf3/672baedc051466cb0c1d4939_logo-birddog.svg" alt="BirdDog"/></nav>
+<main>
+  <div class="card">
+    <div class="hdr">
+      <span class="badge">Internal Use Only</span>
+      <h1>Cost Basis Section 180 Calculator</h1>
+      <p>Cost basis estimate for eligible acreage</p>
+    </div>
+    <div class="body">
+      <div class="field">
+        <label>Client Name <span class="req">*</span></label>
+        <input type="text" id="c-name" placeholder="John Smith" style="text-transform:capitalize" oninput="upd()"/>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label>Total Eligible Acres <span class="req">*</span></label>
+          <input type="number" id="c-acres" placeholder="e.g. 500" min="1" oninput="upd()"/>
+        </div>
+        <div class="field">
+          <label>Cost Basis / Acre <span class="req">*</span></label>
+          <div class="dw">
+            <span class="pfx-l">$</span>
+            <input type="number" id="c-cost" placeholder="e.g. 3500" min="1" class="has-l" oninput="upd()"/>
+          </div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label>% of Cost Basis (Low)</label>
+          <div class="dw">
+            <input type="number" id="c-pct-lo" value="20" min="1" max="100" class="has-r" oninput="upd()"/>
+            <span class="pfx-r">%</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>% of Cost Basis (High)</label>
+          <div class="dw">
+            <input type="number" id="c-pct-hi" value="40" min="1" max="100" class="has-r" oninput="upd()"/>
+            <span class="pfx-r">%</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="owner-lbl">Property Owner</div>
+        <div class="owner-name" id="c-owner">—</div>
+        <div id="c-table"><p class="ph">Fill in acres and cost basis to see estimate</p></div>
+        <p class="disc" id="c-disc">Internal estimate only. Verify with a certified agronomist and tax professional before presenting to a client.</p>
+        <button class="dl-btn" id="c-dl-btn" onclick="downloadPDF()">Download PDF</button>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>© 2026 BirdDog · Internal Use Only</footer>
+
+<script>
+function el(id){return document.getElementById(id)}
+function money(n){return '$'+Math.round(n).toLocaleString()}
+function perc(n){return Math.round(n).toLocaleString()+'%'}
+
+function calc(){
+  var acres = parseFloat(el('c-acres').value);
+  var cost  = parseFloat(el('c-cost').value);
+  var pctLo = (parseFloat(el('c-pct-lo').value) || 20) / 100;
+  var pctHi = (parseFloat(el('c-pct-hi').value) || 40) / 100;
+  var nvaLo = cost * pctLo;
+  var nvaHi = Math.min(cost * pctHi, 2900);
+  var dLo   = nvaLo * acres;
+  var dHi   = nvaHi * acres;
+  var sLo   = dLo * 0.35;
+  var sHi   = dHi * 0.35;
+  var fee   = acres * 40;
+  return {
+    acres:acres, cost:cost,
+    nvaLo:nvaLo, nvaHi:nvaHi,
+    dLo:dLo, dHi:dHi,
+    sLo:sLo, sHi:sHi,
+    rLo:(sLo/fee)*100, rHi:(sHi/fee)*100
+  };
+}
+
+function upd(){
+  var name=el('c-name').value.trim();
+  var v=calc();
+  el('c-owner').textContent=name||'—';
+  if(v.acres>=1&&v.cost>=1){
+    el('c-table').innerHTML=
+      '<table><thead><tr><th colspan="2">Section 180 Estimate</th></tr></thead><tbody>'+
+      '<tr><td class="rl">Eligible Acreage</td><td class="cv">'+Math.round(v.acres).toLocaleString()+'</td></tr>'+
+      '<tr><td class="rl">Est. Nutrient Value / Acre</td><td class="cv">'+money(v.nvaLo)+' \u2013 '+money(v.nvaHi)+'</td></tr>'+
+      '<tr class="bold"><td class="rl">Est. Total Residual Nutrient Value</td><td class="cv">'+money(v.dLo)+' \u2013 '+money(v.dHi)+'</td></tr>'+
+      '<tr class="bold hi"><td class="rl">Est. Cash Value</td><td class="cv">'+money(v.sLo)+' \u2013 '+money(v.sHi)+'</td></tr>'+
+      '<tr class="bold hi"><td class="rl">Est. Return on Investment</td><td class="cv">'+perc(v.rLo)+' \u2013 '+perc(v.rHi)+'</td></tr>'+
+      '</tbody></table>';
+    el('c-disc').style.display='block';
+    el('c-dl-btn').style.display='block';
+  } else {
+    el('c-table').innerHTML='<p class="ph">Fill in acres and cost basis to see estimate</p>';
+    el('c-disc').style.display='none';
+    el('c-dl-btn').style.display='none';
+  }
+}
+
+function downloadPDF(){
+  var name=el('c-owner').textContent||'\u2014';
+  var v=calc();
+  var html='<!DOCTYPE html><html><head><meta charset="UTF-8">'+
+    '<style>'+
+    '@media print{body{margin:0}}'+
+    'body{font-family:Arial,sans-serif;margin:0;padding:0;color:#0e1f3b}'+
+    '.hdr{background:#0e1f3b;padding:28px 40px;text-align:center}'+
+    '.badge{display:inline-block;background:#e05c1a;color:#fff;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-bottom:8px}'+
+    'h1{color:#fff;font-size:19px;margin:0 0 4px;font-family:Georgia,serif}'+
+    '.sub{color:rgba(255,255,255,.5);font-size:10px;margin:0}'+
+    '.body{padding:28px 40px}'+
+    '.lbl{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:#aaa;font-weight:700;margin-bottom:3px}'+
+    '.nm{font-size:18px;font-weight:700;margin-bottom:22px;text-transform:capitalize}'+
+    'table{width:100%;border-collapse:collapse;margin-bottom:16px}'+
+    'thead tr{background:#0e1f3b}'+
+    'thead th{color:#fff;padding:11px 16px;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-align:center}'+
+    'tbody td{padding:10px 16px;border-bottom:1px solid #dde1e9;font-size:12px}'+
+    'tbody tr:nth-child(even) td{background:#f5f6f8}'+
+    '.rl{font-weight:500;color:#6b7280}.cv{text-align:center;font-weight:700;color:#0e1f3b}'+
+    '.b .rl{font-weight:700;color:#0e1f3b}.b .cv{font-size:13px;font-weight:800;color:#0e1f3b}'+
+    '.o .rl{color:#e05c1a;font-weight:700}.o .cv{color:#e05c1a;font-size:13px;font-weight:800}'+
+    '.disc{font-size:8px;color:#bbb;line-height:1.7;text-align:center;margin-bottom:16px}'+
+    '.footer{text-align:center;font-size:10px;color:#6b7280;border-top:1px solid #dde1e9;padding-top:12px}'+
+    '</style></head><body>'+
+    '<div class="hdr"><div class="badge">Internal Use Only</div><h1>Cost Basis Section 180 Calculator</h1><p class="sub">Cost basis estimate for eligible acreage</p></div>'+
+    '<div class="body">'+
+    '<div class="lbl">Property Owner</div><div class="nm">'+name+'</div>'+
+    '<table><thead><tr><th colspan="2">Section 180 Estimate</th></tr></thead><tbody>'+
+    '<tr><td class="rl">Eligible Acreage</td><td class="cv">'+Math.round(v.acres).toLocaleString()+'</td></tr>'+
+    '<tr><td class="rl">Est. Nutrient Value / Acre</td><td class="cv">'+money(v.nvaLo)+' \u2013 '+money(v.nvaHi)+'</td></tr>'+
+    '<tr class="b"><td class="rl">Est. Total Residual Nutrient Value</td><td class="cv">'+money(v.dLo)+' \u2013 '+money(v.dHi)+'</td></tr>'+
+    '<tr class="b o"><td class="rl">Est. Cash Value</td><td class="cv">'+money(v.sLo)+' \u2013 '+money(v.sHi)+'</td></tr>'+
+    '<tr class="b o"><td class="rl">Est. Return on Investment</td><td class="cv">'+perc(v.rLo)+' \u2013 '+perc(v.rHi)+'</td></tr>'+
+    '</tbody></table>'+
+    '<p class="disc">Internal estimate only. Verify with a certified agronomist and tax professional before presenting to a client.</p>'+
+    '<div class="footer">BirdDog \u00b7 birddogit.com \u00b7 Internal Use Only</div>'+
+    '</div></body></html>';
+
+  // Encode as data URI and trigger download
+  var encoded = 'data:text/html;charset=utf-8,'+encodeURIComponent(html);
+  var a=document.createElement('a');
+  a.href=encoded;
+  a.download='Residual Fertility Estimate - '+name+'.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+</script>
+</body>
+</html>
